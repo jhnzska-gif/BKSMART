@@ -20,7 +20,6 @@ import { CounselingManagement } from './components/counseling/CounselingManageme
 import { ReferralManagement } from './components/counseling/ReferralManagement';
 import { CaseManagement } from './components/cases/CaseManagement';
 import { BKProgramManagement } from './components/programs/BKProgramManagement';
-import { AssessmentManagement } from './components/programs/AssessmentManagement';
 import { MaterialManagement } from './components/programs/MaterialManagement';
 import { ReportManagement } from './components/reports/ReportManagement';
 import { AuditLogViewer } from './components/audit/AuditLogViewer';
@@ -110,9 +109,6 @@ const AppContent: React.FC = () => {
 
       case 'programs':
         return <BKProgramManagement />;
-
-      case 'assessments':
-        return <AssessmentManagement />;
 
       case 'materials':
         return <MaterialManagement />;

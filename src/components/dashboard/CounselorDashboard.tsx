@@ -31,7 +31,7 @@ export const CounselorDashboard: React.FC<CounselorDashboardProps> = ({ onNaviga
             <span className="text-xs px-2 py-0.5 rounded bg-emerald-500/30 text-emerald-200 font-mono font-medium">Layanan Aktif</span>
           </div>
           <p className="text-sm text-emerald-100 mt-1 max-w-2xl">
-            Pusat koordinasi layanan konseling individual, kelompok, asesmen diagnostik non-kognitif, dan pendampingan terpadu siswa.
+            Pusat koordinasi layanan konseling individual, kelompok, program bimbingan, dan pendampingan terpadu siswa.
           </p>
         </div>
         <div className="flex items-center gap-2.5 shrink-0">

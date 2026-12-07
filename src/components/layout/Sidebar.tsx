@@ -10,7 +10,6 @@ import {
   FileText,
   BarChart3,
   ShieldAlert,
-  BookOpenCheck,
   FolderTree,
   Send,
   Award,
@@ -106,18 +105,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
       icon: <AlertOctagon className="w-4 h-4" />,
       roles: ['counselor', 'principal', 'admin'],
     },
-    // Programs & Assessments
+    // Programs & Materials
     {
       id: 'programs',
       label: 'Program BK (4 Bidang)',
       icon: <ClipboardList className="w-4 h-4" />,
       roles: ['counselor', 'principal', 'admin'],
-    },
-    {
-      id: 'assessments',
-      label: 'Asesmen & Kuesioner',
-      icon: <BookOpenCheck className="w-4 h-4" />,
-      roles: ['counselor', 'student', 'admin'],
     },
     {
       id: 'materials',

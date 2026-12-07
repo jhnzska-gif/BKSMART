@@ -13,9 +13,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleMobileSidebar }) => {
 
   const roleConfigs: Record<UserRole, { label: string; icon: React.ReactNode; color: string; desc: string }> = {
     admin: { label: 'Admin', icon: <Shield className="w-3.5 h-3.5" />, color: 'bg-indigo-600 text-white', desc: 'Kelola Master Data & Sistem' },
-    counselor: { label: 'Guru BK', icon: <BookOpen className="w-3.5 h-3.5" />, color: 'bg-emerald-600 text-white', desc: 'Konseling, Asesmen & Kasus' },
+    counselor: { label: 'Guru BK', icon: <BookOpen className="w-3.5 h-3.5" />, color: 'bg-emerald-600 text-white', desc: 'Konseling, Program & Kasus' },
     teacher: { label: 'Wali Kelas', icon: <UserCheck className="w-3.5 h-3.5" />, color: 'bg-amber-600 text-white', desc: 'Siswa Binaan & Rujukan' },
-    student: { label: 'Siswa', icon: <GraduationCap className="w-3.5 h-3.5" />, color: 'bg-blue-600 text-white', desc: 'Jadwal, Kuesioner & Materi' },
+    student: { label: 'Siswa', icon: <GraduationCap className="w-3.5 h-3.5" />, color: 'bg-blue-600 text-white', desc: 'Jadwal Konseling & Materi' },
     principal: { label: 'Kepala Sekolah', icon: <Building2 className="w-3.5 h-3.5" />, color: 'bg-rose-700 text-white', desc: 'Laporan & Statistik Evaluasi' },
   };
 

@@ -40,10 +40,7 @@ export const CounselingManagement: React.FC<CounselingManagementProps> = ({ stud
   const [sessions, setSessions] = useState<CounselingSession[]>(() => {
     const list = APIService.getCounselingSessions();
     if (studentMode && currentUser) {
-      return list.filter((s) =>
-        s.studentId === currentUser.id ||
-        s.studentName.toLowerCase() === currentUser.name.toLowerCase()
-      );
+      return list.filter(isOwnSession);
     }
     return list;
   });
@@ -576,12 +573,14 @@ export const CounselingManagement: React.FC<CounselingManagementProps> = ({ stud
         description={
           studentMode
             ? 'Pilih Guru BK, jadwal, dan sampaikan topik konseling yang ingin Anda bahas.'
-            : 'Lengkapi informasi sesi bimbingan konseling dan rencana penanganan siswa.'
+            : editingSession?.id
+              ? `Peserta Didik: ${editingSession.studentName || '-'} (${editingSession.studentClass || '-'})`
+              : 'Lengkapi informasi sesi bimbingan konseling dan rencana penanganan siswa.'
         }
         maxWidth="2xl"
       >
         <form onSubmit={handleSave} className="space-y-3.5 text-xs">
-          {!studentMode && (
+          {!studentMode && !editingSession?.id && (
             <div>
               <label className="block font-medium text-slate-700 mb-1">Pilih Peserta Didik *</label>
               <select

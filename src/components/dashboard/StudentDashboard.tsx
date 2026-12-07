@@ -3,7 +3,7 @@ import { useAuth } from '../../context/AuthContext';
 import { APIService } from '../../services/api';
 import { StatCard } from '../common/StatCard';
 import { Badge } from '../common/Badge';
-import { Calendar, BookOpen, Sparkles, PlusCircle, CheckCircle, FileText } from 'lucide-react';
+import { Calendar, BookOpen, Sparkles, PlusCircle, Clock, FileText } from 'lucide-react';
 
 interface StudentDashboardProps {
   onNavigate: (tabId: string) => void;
@@ -13,14 +13,24 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ onNavigate }
   const { currentUser } = useAuth();
   const studentName = currentUser?.name || 'Siswa';
   const studentClass = currentUser?.assignedClass || 'Siswa Aktif';
+  const students = APIService.getStudents();
+  const linkedStudent = currentUser
+    ? students.find(
+        (st) =>
+          (currentUser.nipOrNisn && st.nisn === currentUser.nipOrNisn) ||
+          st.name.toLowerCase() === currentUser.name.toLowerCase()
+      )
+    : undefined;
 
   const mySessions = APIService.getCounselingSessions().filter(
-    s => s.studentId === currentUser?.id || s.studentName.toLowerCase() === studentName.toLowerCase()
+    (s) =>
+      s.studentId === currentUser?.id ||
+      (linkedStudent ? s.studentId === linkedStudent.id : false) ||
+      s.studentName.toLowerCase() === studentName.toLowerCase()
   );
-  const assessments = APIService.getAssessments().filter(a => a.status === 'active');
-  const mySubmissions = APIService.getSubmissions().filter(
-    s => s.studentId === currentUser?.id || s.studentName.toLowerCase() === studentName.toLowerCase()
-  );
+  const activeSessionsCount = mySessions.filter(
+    (s) => s.status === 'scheduled' || s.status === 'in_progress'
+  ).length;
   const materials = APIService.getMaterials();
 
   return (
@@ -47,11 +57,11 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ onNavigate }
           </button>
           <button
             type="button"
-            onClick={() => onNavigate('assessments')}
+            onClick={() => onNavigate('materials')}
             className="flex items-center gap-1.5 px-3.5 py-2 bg-blue-900/80 hover:bg-blue-900 text-white text-xs font-semibold rounded-lg transition-colors border border-blue-800"
           >
             <BookOpen className="w-4 h-4" />
-            <span>Kuesioner BK</span>
+            <span>Materi & Tugas BK</span>
           </button>
         </div>
       </div>
@@ -66,16 +76,16 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ onNavigate }
           icon={<Calendar className="w-5 h-5" />}
         />
         <StatCard
-          title="Asesmen / Kuesioner Selesai"
-          value={mySubmissions.length}
-          subtitle={`${assessments.length} asesmen aktif tersedia`}
+          title="Jadwal Konseling Aktif"
+          value={activeSessionsCount}
+          subtitle="Terjadwal atau sedang berlangsung"
           color="emerald"
-          icon={<CheckCircle className="w-5 h-5" />}
+          icon={<Clock className="w-5 h-5" />}
         />
         <StatCard
-          title="Materi Bimbingan Terbaca"
+          title="Materi & Tugas BK"
           value={materials.length}
-          subtitle="Modul karier & motivasi"
+          subtitle="Modul karier, belajar & motivasi"
           color="amber"
           icon={<FileText className="w-5 h-5" />}
         />
@@ -145,42 +155,38 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ onNavigate }
           )}
         </div>
 
-        {/* Asesmen Aktif & Materi Terkini */}
+        {/* Materi BK Terkini & Panduan */}
         <div className="space-y-6">
           <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-2xs">
             <div className="flex items-center justify-between mb-3">
-              <h3 className="text-sm font-bold text-slate-900">Kuesioner Pemetaan Siswa</h3>
+              <h3 className="text-sm font-bold text-slate-900">Materi & Tugas Bimbingan Terkini</h3>
               <button
                 type="button"
-                onClick={() => onNavigate('assessments')}
+                onClick={() => onNavigate('materials')}
                 className="text-xs font-semibold text-blue-600 hover:text-blue-700"
               >
                 Lihat Semua →
               </button>
             </div>
             <div className="space-y-2.5">
-              {assessments.map((a) => {
-                const isDone = mySubmissions.some(sub => sub.assessmentId === a.id);
-                return (
-                  <div key={a.id} className="p-3 rounded-lg border border-slate-200 bg-slate-50/60 text-xs flex items-center justify-between gap-3">
-                    <div>
-                      <p className="font-semibold text-slate-900">{a.title}</p>
-                      <p className="text-slate-500 mt-0.5 text-[11px] line-clamp-1">{a.description}</p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => onNavigate('assessments')}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-medium shrink-0 transition-colors ${
-                        isDone
-                          ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                          : 'bg-blue-600 text-white hover:bg-blue-700'
-                      }`}
-                    >
-                      {isDone ? 'Sudah Diisi' : 'Mulai Isi'}
-                    </button>
+              {materials.slice(0, 4).map((m) => (
+                <div key={m.id} className="p-3 rounded-lg border border-slate-200 bg-slate-50/60 text-xs flex items-center justify-between gap-3">
+                  <div>
+                    <p className="font-semibold text-slate-900">{m.title}</p>
+                    <p className="text-slate-500 mt-0.5 text-[11px] line-clamp-1">{m.summary}</p>
                   </div>
-                );
-              })}
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('materials')}
+                    className="px-3 py-1.5 rounded-lg text-xs font-medium shrink-0 transition-colors bg-blue-600 text-white hover:bg-blue-700"
+                  >
+                    Buka
+                  </button>
+                </div>
+              ))}
+              {materials.length === 0 && (
+                <p className="text-xs text-slate-400 py-4 text-center">Belum ada materi bimbingan tersedia.</p>
+              )}
             </div>
           </div>
 

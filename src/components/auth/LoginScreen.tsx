@@ -69,7 +69,7 @@ const ROLE_OVERVIEWS: Record<UserRole, RoleOverview> = {
     permissions: [
       'Pencatatan konseling individual, kelompok & kunjungan rumah',
       'Akses eksklusif catatan konseling privat & konfidensial',
-      'Pengelolaan asesmen & materi layanan BK',
+      'Pengelolaan program & materi layanan BK',
       'Penanganan rujukan wali kelas & tindak lanjut kasus siswa',
     ],
     accessHint: 'Masuk dengan akun Guru BK terdaftar',
@@ -105,12 +105,12 @@ const ROLE_OVERVIEWS: Record<UserRole, RoleOverview> = {
       badgeText: 'text-blue-800',
     },
     description:
-      'Mendapatkan layanan bimbingan konseling, mengajukan jadwal konseling mandiri, mengerjakan asesmen, serta membaca materi BK.',
+      'Mendapatkan layanan bimbingan konseling, mengajukan jadwal konseling mandiri, serta membaca materi dan tugas BK.',
     permissions: [
       'Pengajuan jadwal temu konseling secara mandiri',
-      'Mengerjakan kuesioner asesmen layanan BK',
-      'Melihat hasil rekomendasi belajar dari Guru BK',
-      'Membaca modul edukasi & tugas bimbingan',
+      'Mengubah atau membatalkan jadwal konseling pribadi',
+      'Membaca modul edukasi & tugas bimbingan dari Guru BK',
+      'Memantau riwayat serta rencana tindak lanjut bimbingan',
     ],
     accessHint: 'Masuk dengan akun Siswa terdaftar',
   },
@@ -439,7 +439,7 @@ export const LoginScreen: React.FC = () => {
           <div className="flex items-center gap-3">
             <ShieldCheck className="w-5 h-5 text-emerald-400 shrink-0" />
             <p className="text-[11px] leading-relaxed">
-              <strong>Kepatuhan Etika Bimbingan Konseling:</strong> Setiap sesi konseling, asesmen, dan penanganan kasus dilindungi oleh otorisasi RBAC 5 peran dan verifikasi kata sandi server.
+              <strong>Kepatuhan Etika Bimbingan Konseling:</strong> Setiap sesi konseling dan penanganan kasus dilindungi oleh otorisasi RBAC 5 peran dan verifikasi kata sandi server.
             </p>
           </div>
           <span className="text-[10px] text-slate-500 font-mono shrink-0">
