@@ -8,6 +8,7 @@ import { Badge } from '../common/Badge';
 import { Pagination } from '../common/Pagination';
 import { BatchActionBar } from '../common/BatchActionBar';
 import { Search, Plus, Edit2, Trash2, Download, Upload, Filter, CheckSquare, Send, User } from 'lucide-react';
+import { isSameClassName } from '../../utils/classMatch';
 
 interface StudentManagementProps {
   onOpenImport?: () => void;
@@ -22,7 +23,7 @@ export const StudentManagement: React.FC<StudentManagementProps> = ({
   const { currentUser, role } = useAuth();
   const [students, setStudents] = useState<Student[]>(() => {
     const list = APIService.getStudents();
-    return restrictedToClass ? list.filter(s => s.className === restrictedToClass) : list;
+    return restrictedToClass ? list.filter(s => isSameClassName(s.className, restrictedToClass)) : list;
   });
 
   const [searchTerm, setSearchTerm] = useState('');
@@ -49,7 +50,7 @@ export const StudentManagement: React.FC<StudentManagementProps> = ({
 
   const handleRefresh = () => {
     const list = APIService.getStudents();
-    setStudents(restrictedToClass ? list.filter(s => s.className === restrictedToClass) : list);
+    setStudents(restrictedToClass ? list.filter(s => isSameClassName(s.className, restrictedToClass)) : list);
     setSelectedIds(new Set());
   };
 

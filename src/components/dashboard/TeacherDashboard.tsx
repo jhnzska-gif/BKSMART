@@ -4,6 +4,7 @@ import { APIService } from '../../services/api';
 import { StatCard } from '../common/StatCard';
 import { Badge } from '../common/Badge';
 import { GraduationCap, Send, Clock, UserCheck, ShieldCheck } from 'lucide-react';
+import { isSameClassName } from '../../utils/classMatch';
 
 interface TeacherDashboardProps {
   onNavigate: (tabId: string) => void;
@@ -15,10 +16,10 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ onNavigate }
   const teacherName = currentUser?.name || 'Wali Kelas';
 
   const allStudents = APIService.getStudents();
-  const students = assignedClass ? allStudents.filter(s => s.className === assignedClass) : allStudents;
+  const students = assignedClass ? allStudents.filter(s => isSameClassName(s.className, assignedClass)) : allStudents;
   const allReferrals = APIService.getReferrals();
   const myReferrals = assignedClass
-    ? allReferrals.filter(r => r.studentClass === assignedClass)
+    ? allReferrals.filter(r => isSameClassName(r.studentClass, assignedClass))
     : allReferrals;
 
   return (

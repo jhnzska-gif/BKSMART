@@ -18,6 +18,7 @@ import {
   UserCheck,
   AlertCircle,
 } from 'lucide-react';
+import { isSameClassName } from '../../utils/classMatch';
 
 export const ReferralManagement: React.FC = () => {
   const { currentUser, role } = useAuth();
@@ -26,7 +27,7 @@ export const ReferralManagement: React.FC = () => {
     if (role === 'teacher' && currentUser?.assignedClass) {
       return list.filter(
         (r) =>
-          r.studentClass === currentUser.assignedClass ||
+          isSameClassName(r.studentClass, currentUser.assignedClass) ||
           r.referredByTeacherId === currentUser.id
       );
     }
@@ -63,7 +64,7 @@ export const ReferralManagement: React.FC = () => {
   const students = APIService.getStudents();
   const availableStudents =
     role === 'teacher' && currentUser?.assignedClass
-      ? students.filter((s) => s.className === currentUser.assignedClass)
+      ? students.filter((s) => isSameClassName(s.className, currentUser.assignedClass))
       : students;
 
   const handleRefresh = () => {
@@ -72,7 +73,7 @@ export const ReferralManagement: React.FC = () => {
       setReferrals(
         list.filter(
           (r) =>
-            r.studentClass === currentUser.assignedClass ||
+            isSameClassName(r.studentClass, currentUser.assignedClass) ||
             r.referredByTeacherId === currentUser.id
         )
       );
